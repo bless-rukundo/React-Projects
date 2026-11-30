@@ -26,6 +26,13 @@ function Buttons() {
       setNewNumber(false);
       return;
     }
+
+    if (value === "%") {
+      if (display !== "") {
+        setDisplay(String(Number(display) / 100));
+      }
+      return;
+    }
   }
 
   return (
