@@ -33,6 +33,14 @@ function Buttons() {
       }
       return;
     }
+
+    if (value === ".") {
+      if (!display.includes(".")) {
+        setDisplay(display === "" || newNumber ? "0." : display + ".");
+        setNewNumber(false);
+      }
+      return;
+    }
   }
 
   return (
