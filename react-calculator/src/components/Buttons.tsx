@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import Button from "./button";
+import Button from "./Button";
 import Display from "./Display";
 
 function Buttons() {
@@ -12,12 +12,24 @@ function Buttons() {
     "", "0", ".", "="
   ];
 
-   const [display, setDisplay] = useState("");
+  const [display, setDisplay] = useState("");
   const [firstNumber, setFirstNumber] = useState<number | null>(null);
   const [operator, setOperator] = useState("");
   const [newNumber, setNewNumber] = useState(false);
+
+
   function handleClick(value: string) {
-    setDisplay((previousDisplay) => previousDisplay + value);
+    if (value === "") return;
+
+    if (["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(value)) {
+      if (newNumber) {
+        setDisplay(value);
+        setNewNumber(false);
+      } else {
+        setDisplay((prev) => prev + value);
+      }
+      return;
+    }
 
     if (value === "AC") {
       setDisplay("");
@@ -25,6 +37,10 @@ function Buttons() {
       setOperator("");
       setNewNumber(false);
       return;
+    }
+    
+    if(value === "+/-"){
+      setDisplay(prev=>prev *(-1))
     }
 
     if (value === "%") {
@@ -35,9 +51,12 @@ function Buttons() {
     }
 
     if (value === ".") {
-      if (!display.includes(".")) {
-        setDisplay(display === "" || newNumber ? "0." : display + ".");
-        setNewNumber(false);
+      if (display.includes(".")){
+        return 
+      }else if(display===""){
+        setDisplay(prev=>prev+"0.")
+      }else{
+        setDisplay(prev=>prev+".")
       }
       return;
     }
@@ -52,7 +71,7 @@ function Buttons() {
       return;
     }
 
-        if (value === "=") {
+    if (value === "=") {
       if (firstNumber === null || !operator || display === "") return;
 
       const secondNumber = Number(display);
@@ -70,8 +89,7 @@ function Buttons() {
           break;
         case "÷":
           result = secondNumber === 0
-            ? NaN
-            : firstNumber / secondNumber;
+            ? NaN: firstNumber / secondNumber;
           break;
       }
 
@@ -81,8 +99,10 @@ function Buttons() {
       setNewNumber(true);
       return;
     }
-  }
 
+
+  }
+  
   return (
     <div className="w-70">
       <Display value={display} />
@@ -103,10 +123,10 @@ function Buttons() {
     }
     onClick={() => handleClick(btn)}
   />
-))}
+  ))}
 
-      </div>
     </div>
+  </div>
   );
 }
 

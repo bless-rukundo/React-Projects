@@ -11,7 +11,7 @@ function Button({
 }: ButtonProps) {
 
   const styles = {
-    number: "bg-gray-100 text-black",
+    number: "bg-gray-100 text-black hover:bg-yellow-200",
     operator: "bg-orange-500 text-white",
     operatorZ: "bg-gray-100 text-black",
     action: "bg-gray-100 text-black"
@@ -19,7 +19,7 @@ function Button({
 
   return (
     <button
-      onClick={onClick} className={`${styles[variant]} p-5 text-xl border`}>
+      onClick={onClick} className={`${styles[variant]} p-5 text-xl border rounded-2xl`}>
       {label}
     </button>
   );
