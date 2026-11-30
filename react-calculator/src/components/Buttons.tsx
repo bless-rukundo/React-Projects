@@ -41,6 +41,46 @@ function Buttons() {
       }
       return;
     }
+
+
+    if (["+", "-", "*", "÷"].includes(value)) {
+      if (display === "") return;
+
+      setFirstNumber(Number(display));
+      setOperator(value);
+      setNewNumber(true);
+      return;
+    }
+
+        if (value === "=") {
+      if (firstNumber === null || !operator || display === "") return;
+
+      const secondNumber = Number(display);
+      let result = 0;
+
+      switch (operator) {
+        case "+":
+          result = firstNumber + secondNumber;
+          break;
+        case "-":
+          result = firstNumber - secondNumber;
+          break;
+        case "*":
+          result = firstNumber * secondNumber;
+          break;
+        case "÷":
+          result = secondNumber === 0
+            ? NaN
+            : firstNumber / secondNumber;
+          break;
+      }
+
+      setDisplay(Number.isFinite(result) ? String(result) : "Error");
+      setFirstNumber(null);
+      setOperator("");
+      setNewNumber(true);
+      return;
+    }
   }
 
   return (
