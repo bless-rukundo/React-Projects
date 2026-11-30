@@ -1,4 +1,7 @@
+
+import { useState } from "react";
 import Button from "./button";
+import Display from "./Display";
 
 function Buttons() {
   const buttons = [
@@ -6,27 +9,48 @@ function Buttons() {
     "7", "8", "9", "*",
     "4", "5", "6", "-",
     "1", "2", "3", "+",
-     "","0", ".", "="
+    "", "0", ".", "="
   ];
 
+   const [display, setDisplay] = useState("");
+  const [firstNumber, setFirstNumber] = useState<number | null>(null);
+  const [operator, setOperator] = useState("");
+  const [newNumber, setNewNumber] = useState(false);
+  function handleClick(value: string) {
+    setDisplay((previousDisplay) => previousDisplay + value);
+
+    if (value === "AC") {
+      setDisplay("");
+      setFirstNumber(null);
+      setOperator("");
+      setNewNumber(false);
+      return;
+    }
+  }
+
   return (
-    <div className="grid grid-cols-4 gap-0">
-      {buttons.map((btn)=>(
-        <Button 
-        key={btn}
-        label={btn} 
-        onClick={() => {}}
-        variant={
-          btn === "AC" 
-            ? "action"
-            : [ "÷", "*", "-", "+", "="].includes(btn)
-              ? "operator"
-              : ["+/-", "%"].includes(btn)
-                ? "operatorZ"
-                : "number"
-        }
-        />
-      ))}
+    <div className="w-70">
+      <Display value={display} />
+
+      <div className="grid grid-cols-4 gap-0">
+
+{buttons.map((btn, index) => (
+  
+  <Button
+    key={index}
+    label={btn}
+    variant={
+      ["÷", "*", "-", "+", "="].includes(btn)
+        ? "operator"
+        : ["AC", "+/-", "%"].includes(btn)
+        ? "action"
+        : "number"
+    }
+    onClick={() => handleClick(btn)}
+  />
+))}
+
+      </div>
     </div>
   );
 }

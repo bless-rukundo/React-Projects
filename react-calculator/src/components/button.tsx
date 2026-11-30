@@ -19,9 +19,7 @@ function Button({
 
   return (
     <button
-      onClick={onClick}
-      className={`${styles[variant]} p-5 text-xl border`}
-    >
+      onClick={onClick} className={`${styles[variant]} p-5 text-xl border`}>
       {label}
     </button>
   );
