@@ -14,18 +14,18 @@ async function handleFetch(){
 }
 
 const [timer, setTimer] = useState(0)
+const [start, setStart] = useState(false);
 export default function TypingTest(){
 
 useEffect(()=>{
-  const timer = setTimeout(()=>{
-    setTimer(prev=> prev+1)
-  }, )
-   return ()=>{
-    handleFetch();
-    clearTimeout(timer);
-   }
+  if(!start) return;
 
-}, [timer]);
+  const timer = setInterval(()=>{
+    if(timer>0){
+     setTimer((prevTimer)=> prevTimer-1);
+    }
+  }, 1000)
+})
 
   return (
 
