@@ -15,6 +15,7 @@ async function handleFetch(){
 
 const [timer, setTimer] = useState(0)
 const [start, setStart] = useState(false);
+const [isRunning, setIsRunning] = useState(false);
 export default function TypingTest(){
 
 useEffect(()=>{
@@ -22,14 +23,18 @@ useEffect(()=>{
 
   const timer = setInterval(()=>{
     if(timer>0){
+     setIsRunning(true);
      setTimer((prevTimer)=> prevTimer-1);
     }
-  }, 1000)
-})
+  }, 1000);
+
+  return ()=>{
+    handleFetch();
+    clearInterval(timer)
+  }
+}, [])
 
   return (
-
-
       <div className="flex gap-3 mt-4">
         <p>Time Left: <strong>{timer}</strong>s</p>
         <p>Mistakes: <strong>0</strong></p>
